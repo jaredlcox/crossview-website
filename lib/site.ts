@@ -7,6 +7,13 @@ export const siteConfig = {
     state: "OH",
     zip: "43560",
   },
+  mailingAddress: {
+    name: "Crossview Church",
+    line1: "P.O. Box #55",
+    city: "Sylvania",
+    state: "Ohio",
+    zip: "43560",
+  },
   phone: "(419) 280-7495",
   email: "info@crossviewchurch.church",
   serviceTimes: [
@@ -26,4 +33,9 @@ export const siteConfig = {
 export function getFullAddress() {
   const { street, city, state, zip } = siteConfig.address
   return `${street}, ${city}, ${state} ${zip}`
+}
+
+export function getMailingAddressLines() {
+  const { name, line1, city, state, zip } = siteConfig.mailingAddress
+  return [name, line1, `${city}, ${state} ${zip}`]
 }

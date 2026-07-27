@@ -78,12 +78,12 @@ export const ministries: Ministry[] = [
   },
   {
     id: "mens-bible-study",
-    title: "Men's Breakfast & Bible Study",
+    title: "Men's Bible Study",
     description: "Fellowship and Scripture study for men.",
     image: "/mens-breakfast-and-bible-study.jpg",
     details:
-      "Join us Wednesday mornings from 6:30–7:30 a.m. at Panera on Central Avenue for fellowship and Bible study.",
-    schedule: "Wednesdays, 6:30–7:30 a.m.",
+      "Join us at Crossview Church at 6:00 a.m. every Thursday morning for Men's Bible Study.",
+    schedule: "Thursdays, 6:00 a.m. at Crossview Church",
     contact: "(419) 280-7495",
   },
   {
