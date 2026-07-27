@@ -28,9 +28,10 @@ export const events: Event[] = [
   {
     id: "2",
     title: "Men's Bible Study",
-    date: "Every Wednesday",
-    time: "6:30–7:30 a.m.",
-    description: "Join us at Panera on Central Avenue for fellowship and Bible study. Call Pastor Matt for details.",
+    date: "Every Thursday",
+    time: "6:00 a.m.",
+    description:
+      "Join us at Crossview Church at 6:00 a.m. every Thursday morning for Men's Bible Study. Call Pastor Matt for details.",
     cta: {
       label: "Get Details",
       href: "/contact",

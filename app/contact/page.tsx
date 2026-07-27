@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { ContactForm } from "@/components/contact-form"
 import { PrayerRequestForm } from "@/components/prayer-request-form"
-import { siteConfig } from "@/lib/site"
-import { MapPin, Phone, Mail, Clock, Facebook } from "lucide-react"
+import { siteConfig, getMailingAddressLines } from "@/lib/site"
+import { MapPin, Phone, Mail, Clock, Facebook, Inbox } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -75,7 +75,7 @@ export default function ContactPage() {
                     <MapPin className="h-5 w-5 text-[#378AA4]" />
                   </div>
                   <div>
-                    <p className="font-medium text-[#1E3D42] text-sm mb-1">Address</p>
+                    <p className="font-medium text-[#1E3D42] text-sm mb-1">Church Location</p>
                     <address className="text-sm text-muted-foreground not-italic leading-relaxed">
                       {siteConfig.address.street}
                       <br />
@@ -98,6 +98,24 @@ export default function ContactPage() {
                     >
                       Follow Us on Facebook
                     </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#378AA4]/10 shrink-0">
+                    <Inbox className="h-5 w-5 text-[#378AA4]" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#1E3D42] text-sm mb-1 uppercase tracking-wide">
+                      Mailing Address
+                    </p>
+                    <address className="text-sm text-[#1E3D42] not-italic leading-relaxed font-medium">
+                      {getMailingAddressLines().map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
                   </div>
                 </div>
               </div>

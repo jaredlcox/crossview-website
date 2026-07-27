@@ -1,6 +1,6 @@
 import { ContactForm } from "@/components/contact-form"
-import { siteConfig, getFullAddress } from "@/lib/site"
-import { Phone, Mail, MapPin, Facebook } from "lucide-react"
+import { siteConfig, getMailingAddressLines } from "@/lib/site"
+import { Phone, Mail, MapPin, Facebook, Inbox } from "lucide-react"
 
 export function ContactBlock() {
   return (
@@ -52,7 +52,7 @@ export function ContactBlock() {
                   <div className="flex items-start gap-3">
                     <MapPin className="h-5 w-5 text-[#378AA4] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium text-[#1E3D42] text-sm">Address</p>
+                      <p className="font-medium text-[#1E3D42] text-sm">Church Location</p>
                       <address className="text-sm text-muted-foreground not-italic">
                         {siteConfig.address.street}
                         <br />
@@ -73,6 +73,22 @@ export function ContactBlock() {
                       >
                         Follow Us on Facebook
                       </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Inbox className="h-5 w-5 text-[#378AA4] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold text-[#1E3D42] text-sm uppercase tracking-wide">
+                        Mailing Address
+                      </p>
+                      <address className="text-sm text-[#1E3D42] not-italic font-medium">
+                        {getMailingAddressLines().map((line) => (
+                          <span key={line} className="block">
+                            {line}
+                          </span>
+                        ))}
+                      </address>
                     </div>
                   </div>
                 </div>

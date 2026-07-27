@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, MapPin, Clock, Mail, Facebook } from "lucide-react"
-import { siteConfig, getFullAddress } from "@/lib/site"
+import { Phone, MapPin, Clock, Mail, Facebook, Inbox } from "lucide-react"
+import { siteConfig, getFullAddress, getMailingAddressLines } from "@/lib/site"
 import { navigation } from "@/lib/nav"
 
 export function SiteFooter() {
@@ -85,6 +85,21 @@ export function SiteFooter() {
                   <Facebook className="h-4 w-4 text-[#378AA4] shrink-0" aria-hidden="true" />
                   Facebook
                 </a>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-white/80">
+                <Inbox className="h-4 w-4 mt-0.5 text-[#378AA4] shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="font-bold text-white uppercase tracking-wide text-xs mb-1">
+                    Mailing Address
+                  </p>
+                  <address className="not-italic text-white/90">
+                    {getMailingAddressLines().map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                </div>
               </li>
             </ul>
           </div>
