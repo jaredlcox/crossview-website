@@ -80,7 +80,7 @@ export const ministries: Ministry[] = [
     id: "mens-bible-study",
     title: "Men's Bible Study",
     description: "Fellowship and Scripture study for men.",
-    image: "/mens-breakfast-and-bible-study.jpg",
+    image: "/mens-bible-study.png",
     details:
       "Join us at Crossview Church at 6:00 a.m. every Thursday morning for Men's Bible Study.",
     schedule: "Thursdays, 6:00 a.m. at Crossview Church",

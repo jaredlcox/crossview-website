@@ -78,7 +78,14 @@ export default function MinistriesPage() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                       {/* Dark Overlay - Stronger on mobile for readability */}
-                      <div className="absolute inset-0 bg-linear-to-t from-[#1E3D42]/95 via-[#1E3D42]/70 md:from-[#1E3D42]/90 md:via-[#1E3D42]/60 to-transparent" />
+                      <div
+                        className={cn(
+                          "absolute inset-0 bg-linear-to-t to-transparent",
+                          ministry.id === "mens-bible-study"
+                            ? "from-[#1E3D42]/80 via-[#1E3D42]/55 md:from-[#1E3D42]/75 md:via-[#1E3D42]/45"
+                            : "from-[#1E3D42]/95 via-[#1E3D42]/70 md:from-[#1E3D42]/90 md:via-[#1E3D42]/60",
+                        )}
+                      />
                     </div>
 
                     {/* Content Overlay */}
