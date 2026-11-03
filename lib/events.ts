@@ -4,6 +4,7 @@ export interface Event {
   date: string
   time: string
   description: string
+  image?: string
   cta?: {
     label: string
     href: string
@@ -14,13 +15,14 @@ export interface Event {
 export const events: Event[] = [
   {
     id: "1",
-    title: "Serve at Our Dinner",
-    date: "Coming Soon",
-    time: "TBA",
+    title: "Free Community Italian Dinner",
+    date: "Friday, November 20",
+    time: "5:30 – 7:00 p.m.",
     description:
-      "Every year we see lives changed as people experience the hope and love of Jesus—but it wouldn't be possible without an incredible team. This is your opportunity to be a part of serving and connecting with community. Sign up to serve at our next dinner event.",
+      "Join us for a delicious dinner, friendly faces, and a night of community! Everyone is welcome. No cost—just a meal from our family to yours.",
+    image: "/community-italian-dinner.jpg",
     cta: {
-      label: "Sign Up to Serve",
+      label: "Get Details",
       href: "/contact",
     },
     featured: true,

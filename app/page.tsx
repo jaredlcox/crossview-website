@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { FeaturedEventCard, UpcomingEventsList } from "@/components/events-list"
+import { FeaturedEventCard } from "@/components/events-list"
 import { ServiceTimesGrid } from "@/components/service-times-grid"
 import { ContactBlock } from "@/components/contact-block"
 import { AutoImageCarousel } from "@/components/auto-image-carousel"
@@ -192,7 +192,7 @@ export default function HomePage() {
       {/* What's Happening */}
       <section className="py-12 md:py-16 bg-white">
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <div className="mb-6 text-center">
               <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#1E3D42] mb-4">
                 What's Happening
@@ -200,21 +200,8 @@ export default function HomePage() {
               <div className="h-1 w-16 bg-[#F1802C] mx-auto mb-6"></div>
             </div>
             
-            <div className="grid gap-4 lg:grid-cols-2">
-              {/* Featured Event */}
-              <div className="lg:col-span-1">
-                <FeaturedEventCard />
-              </div>
-              
-              {/* Upcoming Events */}
-              <div className="lg:col-span-1">
-                <div className="mb-3">
-                  <h3 className="font-serif text-lg md:text-xl font-bold text-[#1E3D42] mb-1">
-                    Upcoming Events
-                  </h3>
-                </div>
-                <UpcomingEventsList limit={3} />
-              </div>
+            <div className="mx-auto w-full max-w-3xl">
+              <FeaturedEventCard />
             </div>
           </div>
         </div>

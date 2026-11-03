@@ -1,12 +1,28 @@
+import Image from "next/image"
 import Link from "next/link"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { type Event, getFeaturedEvent, getUpcomingEvents } from "@/lib/events"
+import { getFeaturedEvent } from "@/lib/events"
 
 export function FeaturedEventCard() {
   const event = getFeaturedEvent()
   if (!event) return null
+
+  if (event.image) {
+    return (
+      <div className="relative w-full overflow-hidden rounded-lg border border-slate-200 bg-[#f7f3eb] shadow-lg">
+        <Image
+          src={event.image}
+          alt={event.title}
+          width={1200}
+          height={1500}
+          className="h-auto w-full"
+          sizes="(max-width: 768px) 100vw, 768px"
+          priority
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="relative h-full rounded-lg overflow-hidden bg-gradient-to-br from-[#378AA4] via-[#2a6b7f] to-[#1E3D42] p-6 shadow-lg">
@@ -39,48 +55,6 @@ export function FeaturedEventCard() {
             </Button>
           </div>
         )}
-      </div>
-    </div>
-  )
-}
-
-export function UpcomingEventsList({ limit = 3 }: { limit?: number }) {
-  const events = getUpcomingEvents(limit)
-
-  return (
-    <div className="space-y-2">
-      {events.map((event) => (
-        <EventListItem key={event.id} event={event} />
-      ))}
-    </div>
-  )
-}
-
-function EventListItem({ event }: { event: Event }) {
-  return (
-    <div className="group relative p-3 rounded-lg border border-slate-200/60 bg-white hover:shadow-md hover:border-[#378AA4]/40 transition-all duration-300">
-      <div className="flex gap-2.5">
-        <div className="flex flex-col items-center justify-start min-w-[40px] pt-0.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#378AA4]/10 group-hover:bg-[#378AA4]/20 transition-colors">
-            <Calendar className="h-3.5 w-3.5 text-[#378AA4]" />
-          </div>
-        </div>
-        <div className="flex-1 min-w-0">
-          <h4 className="font-serif text-sm font-semibold text-[#1E3D42] mb-1 group-hover:text-[#378AA4] transition-colors">
-            {event.title}
-          </h4>
-          <p className="text-xs text-muted-foreground mb-1.5 line-clamp-2 leading-relaxed">{event.description}</p>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Calendar className="h-2.5 w-2.5 text-[#378AA4]" />
-              {event.date.split(",")[0] || event.date}
-            </span>
-            <span className="flex items-center gap-1">
-              <Clock className="h-2.5 w-2.5 text-[#378AA4]" />
-              {event.time}
-            </span>
-          </div>
-        </div>
       </div>
     </div>
   )
