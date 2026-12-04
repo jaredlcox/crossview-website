@@ -17,6 +17,7 @@ export const navigation: NavItem[] = [
   },
   { label: "Beliefs", href: "/beliefs" },
   { label: "Ministries", href: "/ministries" },
+  { label: "Sermons", href: "/sermons" },
   { label: "Give", href: "/give" },
   { label: "Location", href: "/location" },
   { label: "Contact", href: "/contact" },
