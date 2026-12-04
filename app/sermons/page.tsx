@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getSermons } from "@/lib/sermons"
+import { SermonPlayer } from "@/components/sermon-player"
 import { User, Calendar, Clock } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -52,15 +53,7 @@ export default function SermonsPage() {
                     {sermon.duration}
                   </span>
                 </div>
-                <audio
-                  controls
-                  preload="metadata"
-                  className="w-full h-10"
-                  aria-label={`Audio: ${sermon.title}`}
-                >
-                  <source src={sermon.audioUrl} type="audio/mpeg" />
-                  Your browser does not support the audio element.
-                </audio>
+                <SermonPlayer src={sermon.audioUrl} title={sermon.title} />
               </div>
             ))}
           </div>
