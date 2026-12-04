@@ -10,7 +10,7 @@ export interface Sermon {
 export const sermons: Sermon[] = [
   {
     id: "2026-11-29-the-missing-thanksgiving",
-    title: "The Missing Thanksgiving",
+    title: "Missing Thanksgiving",
     speaker: "Pastor Matt Bernsdorff",
     date: "November 29, 2026",
     duration: "34:08",
