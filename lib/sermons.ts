@@ -9,6 +9,14 @@ export interface Sermon {
 
 export const sermons: Sermon[] = [
   {
+    id: "2026-12-06-a-personal-hanukkah",
+    title: "A Personal Hanukkah",
+    speaker: "Pastor Matt Bernsdorff",
+    date: "December 6, 2026",
+    duration: "34:45",
+    audioUrl: "/sermons/2026-12-06-a-personal-hanukkah.mp3",
+  },
+  {
     id: "2026-11-29-the-missing-thanksgiving",
     title: "Missing Thanksgiving",
     speaker: "Pastor Matt Bernsdorff",
