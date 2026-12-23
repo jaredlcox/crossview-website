@@ -9,6 +9,14 @@ export interface Sermon {
 
 export const sermons: Sermon[] = [
   {
+    id: "2026-12-20-the-knowledge-of-christmas-ii",
+    title: "The Knowledge of Christmas II",
+    speaker: "Pastor Matt Bernsdorff",
+    date: "December 20, 2026",
+    duration: "38:05",
+    audioUrl: "/sermons/2026-12-20-the-knowledge-of-christmas-ii.mp3",
+  },
+  {
     id: "2026-12-13-the-knowledge-of-christmas-i",
     title: "The Knowledge of Christmas I",
     speaker: "Pastor Matt Bernsdorff",
